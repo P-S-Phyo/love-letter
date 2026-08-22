@@ -10,14 +10,12 @@
   :root{
     --pink:#ff6b9d;
     --pink-deep:#e0427a;
-    --pink-soft:#ffe3ee;
     --ink:#5a2a3e;
-    --cream:#fff5f7;
+    --gold:#c9a227;
   }
   body{
     font-family:'Noto Serif Myanmar','Myanmar Text','Pyidaungsu','Baloo 2',sans-serif;
-    min-height:100vh;
-    overflow:hidden;
+    min-height:100vh; overflow:hidden;
     background:
       radial-gradient(circle at 20% 20%, rgba(255,107,157,.15), transparent 45%),
       radial-gradient(circle at 80% 70%, rgba(255,182,193,.25), transparent 45%),
@@ -25,299 +23,475 @@
     display:flex; align-items:center; justify-content:center;
   }
 
-  .scene{
-    text-align:center; max-width:640px; padding:24px; position:relative; z-index:5;
-  }
-
-  /* Cute sad face */
-  .face{
-    font-size:120px; line-height:1; margin-bottom:14px;
-    animation:wiggle 2.4s ease-in-out infinite;
-    display:inline-block;
-    filter:drop-shadow(0 12px 24px rgba(224,66,122,.28));
-  }
-  @keyframes wiggle{
-    0%,100%{transform:rotate(-6deg);}
-    50%{transform:rotate(6deg);}
-  }
-  .face.happy{
-    animation:pop .6s ease-out;
-    filter:drop-shadow(0 14px 30px rgba(255,107,157,.5));
-  }
-  @keyframes pop{
-    0%{transform:scale(0);}
-    70%{transform:scale(1.3);}
-    100%{transform:scale(1);}
-  }
-
-  h1{
-    font-family:'Baloo 2',cursive;
-    font-size:clamp(30px,6vw,46px); font-weight:800;
-    color:var(--pink-deep);
-    letter-spacing:.5px;
-  }
+  .screen{text-align:center; max-width:640px; padding:24px; position:relative; z-index:5; width:100%;}
+  .face{font-size:110px; line-height:1; margin-bottom:12px; animation:wiggle 2.4s ease-in-out infinite; display:inline-block; filter:drop-shadow(0 12px 24px rgba(224,66,122,.28));}
+  @keyframes wiggle{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+  .face.happy{animation:pop .6s ease-out; filter:drop-shadow(0 14px 30px rgba(255,107,157,.5));}
+  @keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.3);}100%{transform:scale(1);}}
+  h1{font-family:'Baloo 2',cursive; font-size:clamp(28px,5.6vw,44px); font-weight:800; color:var(--pink-deep); letter-spacing:.5px;}
   h1 .my{font-family:'Noto Serif Myanmar',serif; display:block; font-size:.72em; color:var(--ink); font-weight:700;}
-  .sub{
-    color:var(--ink); font-size:17px; margin:14px auto 30px; line-height:1.9; max-width:480px;
-  }
+  h2{font-family:'Baloo 2',cursive; font-size:clamp(24px,4.8vw,38px); font-weight:800; color:var(--pink-deep); line-height:1.35;}
+  h2 .my{font-family:'Noto Serif Myanmar',serif; display:block; font-size:.68em; color:var(--ink); margin-top:4px;}
+  .sub{color:var(--ink); font-size:16.5px; margin:12px auto 24px; line-height:1.95; max-width:500px;}
   .sub b{color:var(--pink-deep);}
 
-  /* Buttons */
-  .btn{
-    position:relative;
-    font-family:'Baloo 2',cursive; font-weight:800;
-    font-size:20px; letter-spacing:.5px;
-    border:none; cursor:pointer; padding:18px 40px; border-radius:999px;
-    transition:transform .15s, box-shadow .15s, opacity .3s;
-    box-shadow:0 10px 30px rgba(224,66,122,.35);
-    touch-action:none; user-select:none;
-  }
-  .btn-yes{
-    background:linear-gradient(135deg,#ff7eb3,#ff5c8a);
-    color:#fff; z-index:10;
-    box-shadow:0 12px 34px rgba(255,92,138,.5), 0 0 0 6px rgba(255,255,255,.35);
-  }
+  .btn{position:relative; font-family:'Baloo 2',cursive; font-weight:800; font-size:20px; letter-spacing:.5px; border:none; cursor:pointer; padding:17px 38px; border-radius:999px; transition:transform .15s, box-shadow .15s, opacity .3s; box-shadow:0 10px 30px rgba(224,66,122,.35); touch-action:none; user-select:none;}
+  .btn-yes{background:linear-gradient(135deg,#ff7eb3,#ff5c8a); color:#fff; z-index:10; box-shadow:0 12px 34px rgba(255,92,138,.5), 0 0 0 6px rgba(255,255,255,.35);}
   .btn-yes:hover{transform:translateY(-3px) scale(1.06);}
   .btn-yes:active{transform:scale(.95);}
-
-  #btnNo{
-    background:#fff;
-    color:var(--pink-deep);
-    border:3px solid var(--pink);
-    position:fixed; z-index:60;
-    transform-origin:center;
-    box-shadow:0 8px 24px rgba(224,66,122,.25);
-  }
+  #btnNo{background:#fff; color:var(--pink-deep); border:3px solid var(--pink); position:fixed; z-index:60; transform-origin:center; box-shadow:0 8px 24px rgba(224,66,122,.25);}
   #btnNo.hide{opacity:0; pointer-events:none;}
+  .btn-row{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; min-height:70px; align-items:center; position:relative;}
 
-  /* Taunt bubble */
-  #taunt{
-    position:fixed; z-index:70; pointer-events:none;
-    background:#fff; color:var(--pink-deep);
-    padding:10px 18px; border-radius:16px;
-    font-family:'Baloo 2',cursive; font-weight:700; font-size:16px;
-    box-shadow:0 6px 20px rgba(224,66,122,.3);
-    opacity:0; transform:scale(.7);
-    transition:opacity .2s, transform .2s;
-    white-space:nowrap;
-  }
+  #taunt{position:fixed; z-index:70; pointer-events:none; background:#fff; color:var(--pink-deep); padding:10px 18px; border-radius:16px; font-family:'Baloo 2',cursive; font-weight:700; font-size:16px; box-shadow:0 6px 20px rgba(224,66,122,.3); opacity:0; transform:scale(.7); transition:opacity .2s, transform .2s; white-space:nowrap;}
   #taunt.show{opacity:1; transform:scale(1);}
-  #taunt::after{
-    content:""; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
-    border:8px solid transparent; border-top-color:#fff; border-bottom:0;
-  }
+  #taunt::after{content:""; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%); border:8px solid transparent; border-top-color:#fff; border-bottom:0;}
 
-  #escapeCount{
-    position:fixed; top:18px; right:22px; z-index:80;
-    font-family:'Baloo 2',cursive; font-weight:700; font-size:15px;
-    color:var(--pink-deep); background:#fff; padding:8px 16px; border-radius:999px;
-    box-shadow:0 4px 14px rgba(224,66,122,.25); opacity:.9;
-  }
+  #escapeCount{position:fixed; top:16px; right:18px; z-index:80; font-family:'Baloo 2',cursive; font-weight:700; font-size:14px; color:var(--pink-deep); background:#fff; padding:8px 16px; border-radius:999px; box-shadow:0 4px 14px rgba(224,66,122,.25);}
 
-  /* Message when forgiven */
-  #forgiven{
-    display:none;
-  }
-  #forgiven.show{
-    display:block;
-    animation:rise .8s cubic-bezier(.2,.9,.3,1.2);
-  }
-  @keyframes rise{
-    0%{transform:translateY(30px); opacity:0;}
-    100%{transform:translateY(0); opacity:1;}
-  }
-  #forgiven .big{font-size:54px; margin-bottom:8px;}
-  #forgiven h2{
-    font-family:'Baloo 2',cursive; font-size:clamp(26px,5vw,40px); font-weight:800;
-    color:var(--pink-deep); line-height:1.3;
-  }
-  #forgiven h2 .my{font-family:'Noto Serif Myanmar',serif; display:block; font-size:.7em; color:var(--ink);}
-  #forgiven p{
-    color:var(--ink); font-size:17px; line-height:2; margin:14px auto 26px; max-width:480px;
-  }
-  .replay{
-    background:linear-gradient(135deg,#fff,#ffd9e6);
-    color:var(--pink-deep); border:3px solid var(--pink);
-    font-family:'Baloo 2',cursive; font-weight:800; font-size:18px;
-    padding:13px 30px; border-radius:999px; cursor:pointer;
-    box-shadow:0 8px 22px rgba(224,66,122,.3);
-    transition:transform .15s;
-  }
+  .timer{position:fixed; top:16px; left:18px; z-index:80; font-family:'Baloo 2',cursive; font-weight:800; font-size:14px; color:var(--pink-deep); background:#fff; padding:9px 18px; border-radius:999px; box-shadow:0 4px 14px rgba(224,66,122,.25); display:flex; align-items:center; gap:8px;}
+  .timer .bar{width:90px; height:8px; background:#ffd7e4; border-radius:99px; overflow:hidden;}
+  .timer .bar i{display:block; height:100%; width:100%; background:linear-gradient(90deg,#ff7eb3,#e0427a); border-radius:99px; transition:width 1s linear;}
+
+  /* Secret box */
+  #secretBox{max-width:440px; margin:22px auto 0; background:rgba(255,255,255,.65); border:2px dashed var(--pink); border-radius:16px; padding:14px 18px; min-height:64px; box-shadow:0 8px 24px rgba(224,66,122,.15);}
+  .secret-title{font-family:'Baloo 2',cursive; font-weight:800; font-size:13px; color:var(--pink-deep); margin-bottom:6px; letter-spacing:.5px;}
+  #secretMsg{font-size:14.5px; color:var(--ink); line-height:1.8; min-height:1.8em;}
+  #secretMsg.new{animation:rise .5s ease-out;}
+  @keyframes rise{0%{transform:translateY(10px); opacity:0;}100%{transform:translateY(0); opacity:1;}}
+
+  /* Gift */
+  .gift-btn{position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:75; font-size:30px; background:#fff; border:none; width:66px; height:66px; border-radius:50%; cursor:pointer; box-shadow:0 10px 30px rgba(224,66,122,.4); animation:giftPulse 1.2s ease-in-out infinite;}
+  @keyframes giftPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.15);}}
+  .gift-btn:hover{transform:translateX(-50%) scale(1.2);}
+  #giftModal{position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(40,15,10,.55); backdrop-filter:blur(3px);}
+  #giftModal.show{display:flex;}
+  .gift-box{background:linear-gradient(180deg,#fff7f0,#ffe3ee); max-width:430px; width:92%; border-radius:20px; padding:30px 24px; text-align:center; border:1px solid #ffd0df; box-shadow:0 24px 60px rgba(0,0,0,.4); animation:rise .5s ease-out;}
+  .gift-box h2{font-size:24px;}
+  .gift-choices{display:flex; gap:14px; justify-content:center; margin:22px 0 10px; flex-wrap:wrap;}
+  .gift-choices button{background:#fff; border:2px solid #ffd0df; border-radius:16px; padding:16px 20px; cursor:pointer; font-family:'Baloo 2',cursive; font-weight:700; font-size:15px; color:var(--ink); transition:transform .15s, border-color .15s; box-shadow:0 6px 16px rgba(224,66,122,.18);}
+  .gift-choices button:hover{transform:translateY(-4px); border-color:var(--pink);}
+  .gift-choices .ico{display:block; font-size:34px; margin-bottom:6px;}
+  .gift-msg{margin-top:12px; font-size:15px; color:var(--pink-deep); line-height:1.9; min-height:1.8em; font-weight:600;}
+  .gift-close{margin-top:14px; background:transparent; border:none; color:var(--ink); font-family:inherit; font-size:13.5px; cursor:pointer; opacity:.7;}
+
+  /* Name & level screens */
+  .form{max-width:400px; margin:0 auto;}
+  .form label{display:block; text-align:left; font-family:'Baloo 2',cursive; font-weight:700; font-size:14px; color:var(--pink-deep); margin:14px 4px 6px;}
+  .form label span{font-weight:400; opacity:.6;}
+  .form input{width:100%; padding:14px 18px; border:2.5px solid #ffd0df; border-radius:14px; font-family:'Noto Serif Myanmar',serif; font-size:16px; color:var(--ink); background:#fff; outline:none; transition:border-color .2s, box-shadow .2s;}
+  .form input:focus{border-color:var(--pink); box-shadow:0 0 0 4px rgba(255,107,157,.18);}
+  .form .btn-yes{margin-top:26px; width:100%;}
+  .levels{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:6px;}
+  .lvl{background:#fff; border:2.5px solid #ffd0df; border-radius:18px; padding:18px 10px; cursor:pointer; font-family:'Baloo 2',cursive; font-weight:800; font-size:18px; color:var(--pink-deep); transition:transform .15s, border-color .15s, box-shadow .15s; box-shadow:0 8px 20px rgba(224,66,122,.15);}
+  .lvl:hover{transform:translateY(-4px); border-color:var(--pink); box-shadow:0 14px 30px rgba(224,66,122,.25);}
+  .lvl small{display:block; font-family:'Noto Serif Myanmar',serif; font-size:12px; font-weight:400; color:var(--ink); margin-top:6px; line-height:1.6;}
+  .lvl-ico{display:block; font-size:34px; margin-bottom:8px;}
+
+  .replay{background:linear-gradient(135deg,#fff,#ffd9e6); color:var(--pink-deep); border:3px solid var(--pink); font-family:'Baloo 2',cursive; font-weight:800; font-size:18px; padding:13px 30px; border-radius:999px; cursor:pointer; box-shadow:0 8px 22px rgba(224,66,122,.3); transition:transform .15s;}
   .replay:hover{transform:translateY(-3px);}
+  .btn-wa{background:linear-gradient(135deg,#25D366,#128C7E); color:#fff; font-family:'Baloo 2',cursive; font-weight:800; font-size:18px; border:none; padding:15px 34px; border-radius:999px; cursor:pointer; box-shadow:0 10px 26px rgba(18,140,126,.4); transition:transform .15s;}
+  .btn-wa:hover{transform:translateY(-3px);}
+  .btn-row2{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:22px;}
 
-  /* Falling hearts */
-  .heart{
-    position:fixed; top:-60px; z-index:90; pointer-events:none;
-    animation:fall linear forwards;
-    font-size:28px;
-  }
-  @keyframes fall{
-    to{transform:translateY(110vh) rotate(360deg);}
+  .heart{position:fixed; top:-60px; z-index:90; pointer-events:none; animation:fall linear forwards;}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg);}}
+
+  /* floating photos / emojis */
+  .float-item{position:fixed; top:-160px; z-index:1; pointer-events:none; animation:floaty linear infinite; will-change:transform;}
+  .float-item img{width:84px; height:84px; object-fit:cover; border-radius:16px; border:3px solid #fff; box-shadow:0 10px 22px rgba(120,40,60,.35);}
+  .float-item .emo{font-size:32px; filter:drop-shadow(0 6px 12px rgba(224,66,122,.45));}
+  @keyframes floaty{
+    0%{transform:translateY(-20vh) rotate(-10deg); opacity:0;}
+    8%{opacity:.9;}
+    92%{opacity:.9;}
+    100%{transform:translateY(122vh) rotate(12deg); opacity:0;}
   }
 
-  @media (max-width:520px){
-    .face{font-size:88px;}
+  @media (max-width:560px){
+    .face{font-size:84px;}
     .btn{padding:15px 26px; font-size:17px;}
+    .levels{grid-template-columns:1fr; gap:10px;}
+    .timer{left:10px; right:10px; justify-content:center;}
+    .timer .bar{flex:1; max-width:120px;}
+    #escapeCount{top:auto; bottom:16px; left:50%; transform:translateX(-50%); right:auto;}
   }
 </style>
 </head>
 <body>
 
-<div class="scene" id="scene">
-  <div id="start">
-    <div class="face">🥺</div>
-    <h1>ဟေ့... ငါ့ချစ်သူ<br><span class="my">Still Angry With Me?</span></h1>
-    <div class="sub">
-      ငါမှားမိတာပဲဖြစ်ဖြစ်၊ နင်စိတ်ဆိုးတာပဲဖြစ်ဖြစ်<br>
-      ငါ့အတွက်ကတော့ <b>နင်နဲ့ ရန်ဖြစ်နေရတာ</b> ထက်<br>
-      <b>နင့်မျက်နှာလေး တွန့်နေတာ</b> ကြည့်ရတာ ပိုဆိုးတယ်နော်... 🥺<br><br>
-      ငါ့ကို ခွင့်လွှတ်ပေးဖို့ တစ်ခုတည်းသောလမ်း 👇
-    </div>
-    <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;min-height:70px;align-items:center;position:relative;">
-      <button class="btn btn-yes" onclick="forgive()">စိတ်မဆိုးတော့ဘူး 💕</button>
-      <button class="btn" id="btnNo">စိတ်ဆိုးနေသေးတယ် 😤</button>
-    </div>
-  </div>
+<div id="floatLayer"></div>
 
-  <div id="forgiven">
-    <div class="face happy">😍</div>
-    <h2>ဒါဆိုရင်... ပြန်ချစ်တာပေါ့!<br><span class="my">Yay! You Forgave Me 💘</span></h2>
-    <p>
-      ငါ့ချစ်သူကို ကတိပေးတယ်<br>
-      နင်နဲ့ဆို နောက်ထပ် စိတ်ကောက်စရာလေးတွေတောင်<br>
-      <b>အတူတူ ရယ်မောသွားအောင် လုပ်ပေးမယ်</b> 💖
-    </p>
-    <button class="replay" onclick="replay()">🔄 ပြန်ပြီး ကစားမယ် · Play Again</button>
+<div class="screen" id="scr-name">
+  <div class="face">💌</div>
+  <h1>ဒီ ချော့စာ ဘယ်သူ့အတွက်လဲ?<span class="my">Who Is This For?</span></h1>
+  <div class="sub">နာမည်တွေ ရိုက်ထည့်ပြီး <b>ဆက်လုပ်မည်</b> နှိပ်လိုက်ပါ 💕</div>
+  <div class="form">
+    <label>ချစ်သူ နာမည် · Her Name</label>
+    <input id="inLove" placeholder="ဥပမာ - ခင်ခင်လေး">
+    <label>မင်း နာမည် · Your Name <span>(မထည့်လည်းရ)</span></label>
+    <input id="inMe" placeholder="ဥပမာ - ကိုကို">
+    <button class="btn btn-yes" onclick="goDifficulty()">ဆက်လုပ်မည် 💕</button>
+  </div>
+</div>
+
+<div class="screen" id="scr-level" style="display:none">
+  <div class="face">😏</div>
+  <h1>သူ့ မာန ဘယ်လောက်လဲ?<span class="my">Choose The Difficulty</span></h1>
+  <div class="sub">ပိုခက်လေလေ <b>စိတ်ဆိုးတဲ့ခလုတ်</b> က ပိုပြေးလေလေ 😝</div>
+  <div class="levels">
+    <button class="lvl" onclick="goGame('easy')"><span class="lvl-ico">😊</span>လွယ်တယ်<small>နည်းနည်းပဲ ပြေးမယ်<br>ဖမ်းလို့ရတယ်</small></button>
+    <button class="lvl" onclick="goGame('medium')"><span class="lvl-ico">😤</span>အလတ်<small>ပြေးနေတော့မယ်!<br>ဖမ်းရခက်မယ်</small></button>
+    <button class="lvl" onclick="goGame('impossible')"><span class="lvl-ico">🤯</span>လုံးဝမရ<small>ဖမ်းလို့လုံးဝမရဘူးလို့!<br>လျှို့ဝှက်စာတွေကတော့ ဖွင့်ရဦးမှာ</small></button>
+  </div>
+</div>
+
+<div class="screen" id="scr-game" style="display:none">
+  <div class="timer" id="timer"><span id="timerTxt">⏳ 0:60</span><span class="bar"><i id="timerBar"></i></span></div>
+  <div id="escapeCount"></div>
+  <div class="face" id="gameFace">🥺</div>
+  <h1 id="gameTitle"></h1>
+  <div class="sub" id="gameSub"></div>
+  <div class="btn-row">
+    <button class="btn btn-yes" id="btnYes">စိတ်မဆိုးတော့ဘူး 💕</button>
+    <button class="btn" id="btnNo">စိတ်ဆိုးနေသေးတယ် 😤</button>
+  </div>
+  <div id="secretBox">
+    <div class="secret-title">🔒 လျှို့ဝှက်စာ <span id="secCount">0/10</span> ဖွင့်ပြီ</div>
+    <div id="secretMsg">စိတ်ဆိုးတဲ့ခလုတ် ကို ဖမ်းတိုင်း (သို့) ပြေးတိုင်း လျှို့ဝှက်စာ တစ်ကြောင်းစီ ပွင့်လာမယ်...</div>
+  </div>
+</div>
+
+<div class="screen" id="scr-done" style="display:none">
+  <div class="face happy">😍</div>
+  <h2 id="doneTitle"></h2>
+  <p class="sub" id="doneMsg"></p>
+  <div class="btn-row2">
+    <button class="btn-wa" onclick="sendWA()">📱 WhatsApp မှာ ပြောမယ်</button>
+    <button class="replay" onclick="replay()">🔄 ပြန်ကစားမယ်</button>
   </div>
 </div>
 
 <div id="taunt">😝</div>
-<div id="escapeCount">ထွက်ပြေးသွားတာ ၀ ခါ 😂</div>
+
+<div id="giftModal">
+  <div class="gift-box">
+    <div style="font-size:40px;">🎁</div>
+    <h2>ချော့လို့မရဘူးဆိုရင်...<span class="my">Then Take A Gift</span></h2>
+    <div class="gift-choices">
+      <button onclick="giftPick('rose')"><span class="ico">🌹</span>နှင်းဆီ</button>
+      <button onclick="giftPick('choco')"><span class="ico">🍫</span>ချောကလက်</button>
+      <button onclick="giftPick('ring')"><span class="ico">💍</span>လက်စွပ်</button>
+    </div>
+    <div class="gift-msg" id="giftMsg"></div>
+    <button class="gift-close" onclick="closeGift()">ပိတ်မည် · Close</button>
+  </div>
+</div>
+
+<button class="gift-btn" id="giftBtn" style="display:none" onclick="openGift()">🎁</button>
 
 <script>
-  const noBtn = document.getElementById('btnNo');
-  const taunt = document.getElementById('taunt');
-  const scene = document.getElementById('scene');
-  let escapes = 0;
-  let scale = 1;
-  const taunts = [
-    'ဖမ်းကြည့်လေကွာ 😝','ဟိုမှာလေး!','မိနိုင်တာလား 😂','ခုလိုမျိုးလား 👻',
-    'ချော့လို့မရဘူးနော်!','ပိုဝေးအောင် ပြေးမယ် 💨','စိတ်ဆိုးနေသေးတယ်နော်!',
-    'လက်မလှမ်းနိုင်ဘူးလေ 😜','နင်ငါ့ကို လိုက်မမီဘူး!'
+  const PHOTO_COUNT = 5;
+  const TAUNTS = ['ဖမ်းကြည့်လေကွာ 😝','ဟိုမှာလေး!','မိနိုင်တာလား 😂','ခုလိုမျိုးလား 👻','ချော့လို့မရဘူးနော်!','ပိုဝေးအောင် ပြေးမယ် 💨','စိတ်ဆိုးနေသေးတယ်နော်!','လက်မလှမ်းနိုင်ဘူးလေ 😜','နင်ငါ့ကို လိုက်မမီဘူး!','ဟီးဟီး ဒီမှာ 👈'];
+  const SECRETS = [
+    'ငါမှားခဲ့ရင် ဒီလောက် နှလုံးသားနဲ့ ဝန်ခံမယ်နော် 🥺',
+    'ငါ့ဘဝကို မီးရောင်ထိုးပေးတဲ့သူက နင်တစ်ယောက်ပဲ',
+    'ရန်ဖြစ်ပြီး ညလယ်မှာ ငါလည်း နင့်ကိုပဲ တွေးနေတယ်',
+    'နင့်ရယ်သံက ငါ့အတွက် အကောင်းဆုံး သီချင်း',
+    'ငါ အမြဲတမ်း နင့်ဘက်ကပဲ... ဘယ်တော့မှ မပြောင်းဘူး',
+    'နင်စိတ်ဆိုးတိုင်း ငါ့ရင်ထဲ လှိုင်းထန်တတ်တယ်',
+    'အပြစ်ရှာနေတာမဟုတ်ဘူး... နင့်ကို ချစ်တာကိုပဲ မြင်ချင်တာ',
+    'ငါတို့ ရန်ဖြစ်ပြီးတိုင်း ငါက နင့်ကို ပိုချစ်သွားတယ်',
+    'ဒီဂိမ်းလေးထဲမှာတောင် နင်က ငါ့အတွက် အနိုင်ရသူပဲ',
+    'ဘယ်လောက်ပဲ ဖြစ်ဖြစ် ငါ့အချစ်က နင်တစ်ယောက်ထဲပါ'
   ];
+  const GIFTS = {
+    rose: '🌹 ဒီပန်းလေးက နင့်အပြုံးလိုပဲ လှတယ်... ဒါဆို ချော့လို့ရပြီလား? 🥺',
+    choco: '🍫 ဒီကမ္ဘာမှာ အချိုဆုံးက ချောကလက်မဟုတ်ဘူး... နင်ကိုယ်တိုင်ပါ ဟေ့ 😘',
+    ring: '💍 ငါတကယ်နော်... နင်နဲ့ ဘဝတစ်ခုလုံး အတူတူသွားချင်တယ်'
+  };
+  const LEVELS = {
+    easy:      { hover:false, shrink:0.10, speed:0.25, giftAfter:8,  time:90 },
+    medium:    { hover:true,  shrink:0.16, speed:0.14, giftAfter:6,  time:60 },
+    impossible:{ hover:true,  shrink:0.22, speed:0.06, giftAfter:5,  time:40 }
+  };
+
+  let loveName='ချစ်သူ', myName='ငါ';
+  let level='medium', cfg;
+  let escapes=0, catches=0, shownSecrets=0, giftPicked=false, timerOn=false, timerLeft=60, timerInt=null, finInt=null;
+  let scale=1;
+  const noBtn=document.getElementById('btnNo');
+  const taunt=document.getElementById('taunt');
+
+  const $ = id=>document.getElementById(id);
+
+  function show(id){
+    ['scr-name','scr-level','scr-game','scr-done'].forEach(s=>{ $(s).style.display = s===id?'block':'none'; });
+  }
+
+  function goDifficulty(){
+    loveName = $('inLove').value.trim() || 'ချစ်သူ';
+    myName   = $('inMe').value.trim() || 'ငါ';
+    playSound('pop');
+    show('scr-level');
+  }
+
+  function goGame(lv){
+    level=lv; cfg=LEVELS[lv]; scale=1; escapes=0; catches=0; shownSecrets=0; giftPicked=false;
+    $('giftBtn').style.display='none';
+    $('giftMsg').textContent='';
+    $('secCount').textContent='0/10';
+    $('secretMsg').textContent='စိတ်ဆိုးတဲ့ခလုတ်ကို ဖမ်းတိုင်း (သို့) ပြေးတိုင်း လျှို့ဝှက်စာ တစ်ကြောင်းစီ ပွင့်လာမယ်...';
+    noBtn.style.transform=''; noBtn.classList.remove('hide');
+    updateCount(); placeNo();
+    show('scr-game');
+    $('gameFace').textContent='🥺';
+    $('gameTitle').innerHTML = loveName+' လေး... ငါ့ကို စိတ်ဆိုးနေသေးတာလား?<span class="my">Still Angry With Me?</span>';
+    $('gameSub').innerHTML = 'ငါ <b>'+myName+'</b> မှားမိရင် ခွင့်လွှတ်ပါနော်...<br>ချော့ဖို့ <b>တစ်ခုတည်းသောလမ်း</b> 👇';
+    startTimer(cfg.time);
+    playSound('ding');
+  }
 
   function getRandomPos(){
-    const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
-    const pad = 10;
-    const maxX = window.innerWidth - bw - pad;
-    const maxY = window.innerHeight - bh - pad;
-    const x = pad + Math.random() * Math.max(1, maxX - pad);
-    const y = pad + Math.random() * Math.max(1, maxY - pad);
-    return {x, y};
+    const bw=noBtn.offsetWidth||150, bh=noBtn.offsetHeight||60, pad=10;
+    const maxX=Math.max(1, window.innerWidth - bw - pad*2);
+    const maxY=Math.max(1, window.innerHeight - bh - pad*2);
+    return { x: pad + Math.random()*maxX, y: pad + Math.random()*maxY };
   }
-
-  function placeNo(){
-    const {x, y} = getRandomPos();
-    noBtn.style.left = x + 'px';
-    noBtn.style.top = y + 'px';
-  }
+  function placeNo(){ const p=getRandomPos(); noBtn.style.left=p.x+'px'; noBtn.style.top=p.y+'px'; }
 
   function moveNo(){
-    // shrink every escape
-    scale = Math.max(0.4, scale - 0.12);
-    noBtn.style.transform = `scale(${scale})`;
-    // speed increases with escapes
-    noBtn.style.transition = `left ${Math.max(0.05, 0.28 - escapes*0.012)}s ease, top ${Math.max(0.05, 0.28 - escapes*0.012)}s ease, transform .2s`;
-    const {x, y} = getRandomPos();
-    noBtn.style.left = x + 'px';
-    noBtn.style.top = y + 'px';
-
+    scale=Math.max(0.4, scale - cfg.shrink);
+    noBtn.style.transform='scale('+scale+')';
+    const dur=Math.max(0.05, cfg.speed - escapes*0.002);
+    noBtn.style.transition='left '+dur+'s ease, top '+dur+'s ease, transform .2s';
+    const p=getRandomPos(); noBtn.style.left=p.x+'px'; noBtn.style.top=p.y+'px';
     escapes++;
-    document.getElementById('escapeCount').textContent =
-      `ထွက်ပြေးသွားတာ ${escapes} ခါ ${escapes > 6 ? '😂😂😂' : '😂'}`;
-
-    // taunt bubble near old cursor
-    showTaunt(taunts[Math.floor(Math.random()*taunts.length)]);
+    playSound('whoosh');
+    updateCount();
+    revealSecret();
+    showTaunt(TAUNTS[Math.floor(Math.random()*TAUNTS.length)]);
+    maybeGift();
   }
 
-  function showTaunt(text){
-    taunt.textContent = text;
-    const r = noBtn.getBoundingClientRect();
-    taunt.style.left = (r.left + r.width/2 - 60) + 'px';
-    taunt.style.top = (r.top - 54) + 'px';
-    taunt.classList.add('show');
-    clearTimeout(showTaunt._t);
-    showTaunt._t = setTimeout(()=>taunt.classList.remove('show'), 900);
+  function catchIt(){
+    catches++;
+    playSound('pop');
+    revealSecret(); revealSecret();
+    updateCount();
+    showTaunt('ဖမ်းမိတယ်!! 😲');
+    setTimeout(moveNo, 500);
   }
 
-  noBtn.addEventListener('mouseenter', moveNo);
-  noBtn.addEventListener('click', (e)=>{ e.preventDefault(); moveNo(); });
-  noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+  noBtn.addEventListener('mouseenter', ()=>cfg.hover && moveNo());
+  noBtn.addEventListener('click', e=>{ e.preventDefault(); catchIt(); });
+  noBtn.addEventListener('touchstart', e=>{ e.preventDefault(); moveNo(); }, {passive:false});
+  noBtn.addEventListener('focus', ()=>setTimeout(()=>moveNo(), 300));
 
-  // button also escapes from keyboard focus (naughty!)
-  noBtn.addEventListener('focus', ()=>{ setTimeout(moveNo, 300); });
+  function revealSecret(){
+    if(shownSecrets < SECRETS.length){
+      const msg=$('secretMsg');
+      msg.textContent = SECRETS[shownSecrets];
+      msg.classList.remove('new'); void msg.offsetWidth; msg.classList.add('new');
+      shownSecrets++;
+      $('secCount').textContent = shownSecrets + '/10';
+    } else {
+      showTaunt('လျှို့ဝှက်စာတွေ အကုန်ဖွင့်ပြီ ဟေ့ 😌');
+    }
+  }
 
-  function forgive(){
-    document.getElementById('start').style.display = 'none';
-    document.getElementById('forgiven').classList.add('show');
+  function maybeGift(){
+    if(!giftPicked && escapes >= cfg.giftAfter){
+      $('giftBtn').style.display='block';
+      playSound('ding');
+      showTaunt('ချော့လို့မရဘူးဆိုရင်... အောက်မှာ 🎁');
+    }
+  }
+  function openGift(){ $('giftModal').classList.add('show'); playSound('ding'); }
+  function closeGift(){ $('giftModal').classList.remove('show'); }
+  $('giftModal').addEventListener('click',e=>{ if(e.target===$('giftModal')) closeGift(); });
+  function giftPick(k){
+    giftPicked=true;
+    $('giftMsg').textContent=GIFTS[k];
+    playSound('ding');
+    $('btnYes').style.boxShadow='0 0 0 10px rgba(255,107,157,.45), 0 12px 34px rgba(255,92,138,.6)';
+    setTimeout(closeGift, 1600);
+    $('gameFace').textContent='😳';
+  }
+
+  let timerTotal=60;
+  function startTimer(secs){
+    timerLeft=secs; timerTotal=secs; timerOn=true;
+    $('timerBar').style.width='100%';
+    updateTimer();
+    clearInterval(timerInt);
+    timerInt=setInterval(()=>{
+      if(!timerOn) return;
+      timerLeft--;
+      updateTimer();
+      if(timerLeft<=0){ clearInterval(timerInt); forgive(true); }
+    },1000);
+  }
+  function updateTimer(){
+    const m=Math.floor(timerLeft/60), s=timerLeft%60;
+    $('timerTxt').textContent='⏳ '+m+':'+(s<10?'0':'')+s;
+    $('timerBar').style.width=Math.max(0,(timerLeft/timerTotal)*100)+'%';
+  }
+
+  function forgive(byTimer){
+    if(!timerOn) return;
+    timerOn=false; clearInterval(timerInt); clearInterval(finInt);
     noBtn.classList.add('hide');
     taunt.classList.remove('show');
-    document.getElementById('escapeCount').style.display = 'none';
+    $('giftBtn').style.display='none';
+    closeGift();
+    document.querySelectorAll('.heart').forEach(h=>h.remove());
+    show('scr-done');
+    playSound('fanfare');
     rainHearts();
-    // little surprise: text changes over a few seconds
-    const h = document.querySelector('#forgiven h2');
-    const msgs = [
-      ['ဒါဆိုရင်... ပြန်ချစ်တာပေါ့!','Yay! You Forgave Me 💘'],
-      ['ငါ့ကို အခုထိ ချစ်နေတုန်းပဲလား?','You Still Love Me? 🥰'],
-      ['အမြဲတမ်း ငါ့ဘေးမှာ ရှိနေပေးနော်...','Always Stay By My Side 💍']
+    if(byTimer){
+      $('doneTitle').innerHTML='အချိန်ကုန်သွားပြီ!<span class="my">Time\'s Up — Now You Must Love Me 😌💕</span>';
+    } else if(giftPicked){
+      $('doneTitle').innerHTML='လက်ဆောင်လည်း ယူပြီးပြီ...<span class="my">Gift Accepted — Now Forgive Me 🥺💝</span>';
+    } else {
+      $('doneTitle').innerHTML='ဒါဆိုရင်... ပြန်ချစ်တာပေါ့!<span class="my">Yay! You Forgave Me 💘</span>';
+    }
+    $('doneMsg').innerHTML = 'ငါ့ချစ်သူ <b>'+loveName+'</b> ရေ...<br>ငါ <b>'+myName+'</b> က နင်နဲ့ဆို နောက်ထပ် စိတ်ကောက်စရာလေးတွေတောင်<br><b>အတူတူ ရယ်မောသွားအောင် လုပ်ပေးမယ်</b> 💖';
+    // rotating sweet messages
+    const msgs=[
+      'ငါ့ကို အခုထိ ချစ်နေတုန်းပဲလား? 🥰','အမြဲတမ်း ငါ့ဘေးမှာ ရှိနေပေးနော် 💍','နင်ရှိတာ ငါ့အတွက် ကံကောင်းခြင်းပဲ 🌟'
     ];
-    let i = 0;
-    clearInterval(forgive._it);
-    forgive._it = setInterval(()=>{
+    let i=0;
+    finInt=setInterval(()=>{
+      if(i>=msgs.length){ clearInterval(finInt); return; }
+      $('doneTitle').innerHTML=msgs[i]+'<span class="my">'+['Always Stay By My Side 🥰','Forever Mine 💘','You Are My Luck 🌟'][i]+'</span>';
       i++;
-      if(i < msgs.length){
-        h.innerHTML = msgs[i][0] + '<br><span class="my">' + msgs[i][1] + '</span>';
-      } else {
-        clearInterval(forgive._it);
-      }
-    }, 2600);
+    }, 3200);
   }
 
-  function rainHearts(){
-    const hearts = ['💖','💕','💘','💝','❤️','💗','🩷','🌸'];
-    let dropped = 0;
-    const timer = setInterval(()=>{
-      if(dropped >= 90){ clearInterval(timer); return; }
-      const el = document.createElement('div');
-      el.className = 'heart';
-      el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
-      el.style.left = Math.random() * 100 + 'vw';
-      el.style.fontSize = (18 + Math.random()*34) + 'px';
-      el.style.animationDuration = (2.4 + Math.random()*2.4) + 's';
-      el.style.opacity = 0.7 + Math.random()*0.3;
-      document.body.appendChild(el);
-      setTimeout(()=>el.remove(), 5200);
-      dropped++;
-    }, 60);
+  function sendWA(){
+    const text=encodeURIComponent('ဟဲလို '+loveName+' 💖 ဒီ ချော့ဂိမ်းလေး ဆော့ကြည့်ပြီးပြီလား? 😘 ငါ('+myName+') က နင့်အတွက် အမြဲရှိနေတယ်နော်။ ချစ်တယ် 💕');
+    window.open('https://wa.me/?text='+text,'_blank');
   }
 
   function replay(){
-    document.getElementById('forgiven').classList.remove('show');
-    document.getElementById('forgiven').style.display = 'none';
-    document.getElementById('start').style.display = 'block';
-    noBtn.classList.remove('hide');
-    document.getElementById('escapeCount').style.display = 'block';
-    escapes = 0; scale = 1;
-    noBtn.style.transform = '';
-    document.getElementById('escapeCount').textContent = 'ထွက်ပြေးသွားတာ ၀ ခါ 😂';
-    clearInterval(forgive._it);
+    clearInterval(timerInt); clearInterval(finInt);
     document.querySelectorAll('.heart').forEach(h=>h.remove());
-    placeNo();
+    scale=1; noBtn.style.transform=''; noBtn.classList.remove('hide');
+    $('giftBtn').style.display='none'; closeGift();
+    $('btnYes').style.boxShadow='';
+    show('scr-level');
   }
 
-  // initial position
-  placeNo();
-  window.addEventListener('resize', placeNo);
+  function showTaunt(text){
+    taunt.textContent=text;
+    const r=noBtn.getBoundingClientRect();
+    taunt.style.left=(r.left + r.width/2 - 60)+'px';
+    taunt.style.top=(r.top - 54)+'px';
+    taunt.classList.add('show');
+    clearTimeout(showTaunt._t);
+    showTaunt._t=setTimeout(()=>taunt.classList.remove('show'), 900);
+  }
+
+  function updateCount(){
+    let t='ထွက်ပြေးသွားတာ '+escapes+' ခါ '+(escapes>6?'😂😂😂':'😂');
+    if(catches>0) t+=' · ဖမ်းမိခဲ့တာ '+catches+' ခါ 😲';
+    $('escapeCount').textContent=t;
+  }
+
+  function rainHearts(){
+    const hearts=['💖','💕','💘','💝','❤️','💗','🩷','🌸'];
+    let dropped=0;
+    const t=setInterval(()=>{
+      if(dropped>=90){ clearInterval(t); return; }
+      const el=document.createElement('div');
+      el.className='heart';
+      el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(18+Math.random()*34)+'px';
+      el.style.animationDuration=(2.4+Math.random()*2.4)+'s';
+      el.style.opacity=0.7+Math.random()*0.3;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),5200);
+      dropped++;
+    },60);
+  }
+
+  /* ---------- Audio (Web Audio API, no files) ---------- */
+  let actx=null;
+  function audio(){
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    return actx;
+  }
+  function tone(freq,dur,start,vol,type){
+    const ctx=audio(); const t=ctx.currentTime+start;
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+dur+0.05);
+  }
+  function playSound(name){
+    try{
+      if(name==='whoosh'){
+        const ctx=audio(), t=ctx.currentTime;
+        const buf=ctx.createBuffer(1,ctx.sampleRate*0.25,ctx.sampleRate);
+        const d=buf.getChannelData(0);
+        for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*(1-i/d.length);
+        const s=ctx.createBufferSource(); s.buffer=buf;
+        const f=ctx.createBiquadFilter(); f.type='bandpass';
+        f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(2400,t+0.2);
+        const g=ctx.createGain(); g.gain.setValueAtTime(0.2,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+        s.connect(f).connect(g).connect(ctx.destination); s.start(t); s.stop(t+0.3);
+      } else if(name==='pop') tone(880,0.12,0,0.18,'triangle');
+      else if(name==='ding') [880,1108,1318,1760].forEach((f,i)=>tone(f,0.5,i*0.07,0.18));
+      else if(name==='fanfare') [523,659,784,1047,1319].forEach((f,i)=>tone(f,0.6,i*0.12,0.22,'triangle'));
+    }catch(e){}
+  }
+  document.addEventListener('pointerdown',()=>audio(),{once:true});
+
+  /* ---------- Floating photos / emoji fallback ---------- */
+  function loadPhotos(){
+    return new Promise(res=>{
+      const imgs=[]; let done=0; const total=PHOTO_COUNT*2;
+      for(let i=1;i<=PHOTO_COUNT;i++){
+        ['jpg','png'].forEach(ext=>{
+          const im=new Image();
+          im.onload=()=>{ imgs.push(im.src); done++; if(done===total) res(imgs); };
+          im.onerror=()=>{ done++; if(done===total) res(imgs); };
+          im.src='photos/'+i+'.'+ext;
+        });
+      }
+      setTimeout(()=>res(imgs),2000);
+    });
+  }
+  loadPhotos().then(imgs=>{
+    const layer=$('floatLayer');
+    const emojis=['💕','💖','🌷','😘','🦋','💌','✨','🌸','🐰','💘'];
+    for(let i=0;i<14;i++){
+      const el=document.createElement('div');
+      el.className='float-item';
+      if(imgs.length){
+        const img=document.createElement('img');
+        img.src=imgs[i%imgs.length];
+        img.draggable=false;
+        el.appendChild(img);
+      } else {
+        const sp=document.createElement('span');
+        sp.className='emo';
+        sp.textContent=emojis[i%emojis.length];
+        el.appendChild(sp);
+      }
+      el.style.left=(Math.random()*92)+'vw';
+      el.style.animationDuration=(18+Math.random()*14)+'s';
+      el.style.animationDelay=(-Math.random()*20)+'s';
+      layer.appendChild(el);
+    }
+  });
+
+  window.addEventListener('resize', ()=>{ if(!noBtn.classList.contains('hide')) placeNo(); });
 </script>
 </body>
 </html>
