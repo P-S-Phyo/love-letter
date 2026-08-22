@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ပြန်ချစ်ပါဦး 💘 | Please Forgive Me</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --pink:#ff6b9d;
+    --pink-deep:#e0427a;
+    --pink-soft:#ffe3ee;
+    --ink:#5a2a3e;
+    --cream:#fff5f7;
+  }
+  body{
+    font-family:'Noto Serif Myanmar','Myanmar Text','Pyidaungsu','Baloo 2',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,107,157,.15), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(255,182,193,.25), transparent 45%),
+      linear-gradient(160deg,#fff0f4 0%, #ffdde9 55%, #ffc9da 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .scene{
+    text-align:center; max-width:640px; padding:24px; position:relative; z-index:5;
+  }
+
+  /* Cute sad face */
+  .face{
+    font-size:120px; line-height:1; margin-bottom:14px;
+    animation:wiggle 2.4s ease-in-out infinite;
+    display:inline-block;
+    filter:drop-shadow(0 12px 24px rgba(224,66,122,.28));
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-6deg);}
+    50%{transform:rotate(6deg);}
+  }
+  .face.happy{
+    animation:pop .6s ease-out;
+    filter:drop-shadow(0 14px 30px rgba(255,107,157,.5));
+  }
+  @keyframes pop{
+    0%{transform:scale(0);}
+    70%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+  }
+
+  h1{
+    font-family:'Baloo 2',cursive;
+    font-size:clamp(30px,6vw,46px); font-weight:800;
+    color:var(--pink-deep);
+    letter-spacing:.5px;
+  }
+  h1 .my{font-family:'Noto Serif Myanmar',serif; display:block; font-size:.72em; color:var(--ink); font-weight:700;}
+  .sub{
+    color:var(--ink); font-size:17px; margin:14px auto 30px; line-height:1.9; max-width:480px;
+  }
+  .sub b{color:var(--pink-deep);}
+
+  /* Buttons */
+  .btn{
+    position:relative;
+    font-family:'Baloo 2',cursive; font-weight:800;
+    font-size:20px; letter-spacing:.5px;
+    border:none; cursor:pointer; padding:18px 40px; border-radius:999px;
+    transition:transform .15s, box-shadow .15s, opacity .3s;
+    box-shadow:0 10px 30px rgba(224,66,122,.35);
+    touch-action:none; user-select:none;
+  }
+  .btn-yes{
+    background:linear-gradient(135deg,#ff7eb3,#ff5c8a);
+    color:#fff; z-index:10;
+    box-shadow:0 12px 34px rgba(255,92,138,.5), 0 0 0 6px rgba(255,255,255,.35);
+  }
+  .btn-yes:hover{transform:translateY(-3px) scale(1.06);}
+  .btn-yes:active{transform:scale(.95);}
+
+  #btnNo{
+    background:#fff;
+    color:var(--pink-deep);
+    border:3px solid var(--pink);
+    position:fixed; z-index:60;
+    transform-origin:center;
+    box-shadow:0 8px 24px rgba(224,66,122,.25);
+  }
+  #btnNo.hide{opacity:0; pointer-events:none;}
+
+  /* Taunt bubble */
+  #taunt{
+    position:fixed; z-index:70; pointer-events:none;
+    background:#fff; color:var(--pink-deep);
+    padding:10px 18px; border-radius:16px;
+    font-family:'Baloo 2',cursive; font-weight:700; font-size:16px;
+    box-shadow:0 6px 20px rgba(224,66,122,.3);
+    opacity:0; transform:scale(.7);
+    transition:opacity .2s, transform .2s;
+    white-space:nowrap;
+  }
+  #taunt.show{opacity:1; transform:scale(1);}
+  #taunt::after{
+    content:""; position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+    border:8px solid transparent; border-top-color:#fff; border-bottom:0;
+  }
+
+  #escapeCount{
+    position:fixed; top:18px; right:22px; z-index:80;
+    font-family:'Baloo 2',cursive; font-weight:700; font-size:15px;
+    color:var(--pink-deep); background:#fff; padding:8px 16px; border-radius:999px;
+    box-shadow:0 4px 14px rgba(224,66,122,.25); opacity:.9;
+  }
+
+  /* Message when forgiven */
+  #forgiven{
+    display:none;
+  }
+  #forgiven.show{
+    display:block;
+    animation:rise .8s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes rise{
+    0%{transform:translateY(30px); opacity:0;}
+    100%{transform:translateY(0); opacity:1;}
+  }
+  #forgiven .big{font-size:54px; margin-bottom:8px;}
+  #forgiven h2{
+    font-family:'Baloo 2',cursive; font-size:clamp(26px,5vw,40px); font-weight:800;
+    color:var(--pink-deep); line-height:1.3;
+  }
+  #forgiven h2 .my{font-family:'Noto Serif Myanmar',serif; display:block; font-size:.7em; color:var(--ink);}
+  #forgiven p{
+    color:var(--ink); font-size:17px; line-height:2; margin:14px auto 26px; max-width:480px;
+  }
+  .replay{
+    background:linear-gradient(135deg,#fff,#ffd9e6);
+    color:var(--pink-deep); border:3px solid var(--pink);
+    font-family:'Baloo 2',cursive; font-weight:800; font-size:18px;
+    padding:13px 30px; border-radius:999px; cursor:pointer;
+    box-shadow:0 8px 22px rgba(224,66,122,.3);
+    transition:transform .15s;
+  }
+  .replay:hover{transform:translateY(-3px);}
+
+  /* Falling hearts */
+  .heart{
+    position:fixed; top:-60px; z-index:90; pointer-events:none;
+    animation:fall linear forwards;
+    font-size:28px;
+  }
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+  }
+
+  @media (max-width:520px){
+    .face{font-size:88px;}
+    .btn{padding:15px 26px; font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div id="start">
+    <div class="face">🥺</div>
+    <h1>ဟေ့... ငါ့ချစ်သူ<br><span class="my">Still Angry With Me?</span></h1>
+    <div class="sub">
+      ငါမှားမိတာပဲဖြစ်ဖြစ်၊ နင်စိတ်ဆိုးတာပဲဖြစ်ဖြစ်<br>
+      ငါ့အတွက်ကတော့ <b>နင်နဲ့ ရန်ဖြစ်နေရတာ</b> ထက်<br>
+      <b>နင့်မျက်နှာလေး တွန့်နေတာ</b> ကြည့်ရတာ ပိုဆိုးတယ်နော်... 🥺<br><br>
+      ငါ့ကို ခွင့်လွှတ်ပေးဖို့ တစ်ခုတည်းသောလမ်း 👇
+    </div>
+    <div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;min-height:70px;align-items:center;position:relative;">
+      <button class="btn btn-yes" onclick="forgive()">စိတ်မဆိုးတော့ဘူး 💕</button>
+      <button class="btn" id="btnNo">စိတ်ဆိုးနေသေးတယ် 😤</button>
+    </div>
+  </div>
+
+  <div id="forgiven">
+    <div class="face happy">😍</div>
+    <h2>ဒါဆိုရင်... ပြန်ချစ်တာပေါ့!<br><span class="my">Yay! You Forgave Me 💘</span></h2>
+    <p>
+      ငါ့ချစ်သူကို ကတိပေးတယ်<br>
+      နင်နဲ့ဆို နောက်ထပ် စိတ်ကောက်စရာလေးတွေတောင်<br>
+      <b>အတူတူ ရယ်မောသွားအောင် လုပ်ပေးမယ်</b> 💖
+    </p>
+    <button class="replay" onclick="replay()">🔄 ပြန်ပြီး ကစားမယ် · Play Again</button>
+  </div>
+</div>
+
+<div id="taunt">😝</div>
+<div id="escapeCount">ထွက်ပြေးသွားတာ ၀ ခါ 😂</div>
+
+<script>
+  const noBtn = document.getElementById('btnNo');
+  const taunt = document.getElementById('taunt');
+  const scene = document.getElementById('scene');
+  let escapes = 0;
+  let scale = 1;
+  const taunts = [
+    'ဖမ်းကြည့်လေကွာ 😝','ဟိုမှာလေး!','မိနိုင်တာလား 😂','ခုလိုမျိုးလား 👻',
+    'ချော့လို့မရဘူးနော်!','ပိုဝေးအောင် ပြေးမယ် 💨','စိတ်ဆိုးနေသေးတယ်နော်!',
+    'လက်မလှမ်းနိုင်ဘူးလေ 😜','နင်ငါ့ကို လိုက်မမီဘူး!'
+  ];
+
+  function getRandomPos(){
+    const bw = noBtn.offsetWidth, bh = noBtn.offsetHeight;
+    const pad = 10;
+    const maxX = window.innerWidth - bw - pad;
+    const maxY = window.innerHeight - bh - pad;
+    const x = pad + Math.random() * Math.max(1, maxX - pad);
+    const y = pad + Math.random() * Math.max(1, maxY - pad);
+    return {x, y};
+  }
+
+  function placeNo(){
+    const {x, y} = getRandomPos();
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+  }
+
+  function moveNo(){
+    // shrink every escape
+    scale = Math.max(0.4, scale - 0.12);
+    noBtn.style.transform = `scale(${scale})`;
+    // speed increases with escapes
+    noBtn.style.transition = `left ${Math.max(0.05, 0.28 - escapes*0.012)}s ease, top ${Math.max(0.05, 0.28 - escapes*0.012)}s ease, transform .2s`;
+    const {x, y} = getRandomPos();
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    escapes++;
+    document.getElementById('escapeCount').textContent =
+      `ထွက်ပြေးသွားတာ ${escapes} ခါ ${escapes > 6 ? '😂😂😂' : '😂'}`;
+
+    // taunt bubble near old cursor
+    showTaunt(taunts[Math.floor(Math.random()*taunts.length)]);
+  }
+
+  function showTaunt(text){
+    taunt.textContent = text;
+    const r = noBtn.getBoundingClientRect();
+    taunt.style.left = (r.left + r.width/2 - 60) + 'px';
+    taunt.style.top = (r.top - 54) + 'px';
+    taunt.classList.add('show');
+    clearTimeout(showTaunt._t);
+    showTaunt._t = setTimeout(()=>taunt.classList.remove('show'), 900);
+  }
+
+  noBtn.addEventListener('mouseenter', moveNo);
+  noBtn.addEventListener('click', (e)=>{ e.preventDefault(); moveNo(); });
+  noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+  // button also escapes from keyboard focus (naughty!)
+  noBtn.addEventListener('focus', ()=>{ setTimeout(moveNo, 300); });
+
+  function forgive(){
+    document.getElementById('start').style.display = 'none';
+    document.getElementById('forgiven').classList.add('show');
+    noBtn.classList.add('hide');
+    taunt.classList.remove('show');
+    document.getElementById('escapeCount').style.display = 'none';
+    rainHearts();
+    // little surprise: text changes over a few seconds
+    const h = document.querySelector('#forgiven h2');
+    const msgs = [
+      ['ဒါဆိုရင်... ပြန်ချစ်တာပေါ့!','Yay! You Forgave Me 💘'],
+      ['ငါ့ကို အခုထိ ချစ်နေတုန်းပဲလား?','You Still Love Me? 🥰'],
+      ['အမြဲတမ်း ငါ့ဘေးမှာ ရှိနေပေးနော်...','Always Stay By My Side 💍']
+    ];
+    let i = 0;
+    clearInterval(forgive._it);
+    forgive._it = setInterval(()=>{
+      i++;
+      if(i < msgs.length){
+        h.innerHTML = msgs[i][0] + '<br><span class="my">' + msgs[i][1] + '</span>';
+      } else {
+        clearInterval(forgive._it);
+      }
+    }, 2600);
+  }
+
+  function rainHearts(){
+    const hearts = ['💖','💕','💘','💝','❤️','💗','🩷','🌸'];
+    let dropped = 0;
+    const timer = setInterval(()=>{
+      if(dropped >= 90){ clearInterval(timer); return; }
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (18 + Math.random()*34) + 'px';
+      el.style.animationDuration = (2.4 + Math.random()*2.4) + 's';
+      el.style.opacity = 0.7 + Math.random()*0.3;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 5200);
+      dropped++;
+    }, 60);
+  }
+
+  function replay(){
+    document.getElementById('forgiven').classList.remove('show');
+    document.getElementById('forgiven').style.display = 'none';
+    document.getElementById('start').style.display = 'block';
+    noBtn.classList.remove('hide');
+    document.getElementById('escapeCount').style.display = 'block';
+    escapes = 0; scale = 1;
+    noBtn.style.transform = '';
+    document.getElementById('escapeCount').textContent = 'ထွက်ပြေးသွားတာ ၀ ခါ 😂';
+    clearInterval(forgive._it);
+    document.querySelectorAll('.heart').forEach(h=>h.remove());
+    placeNo();
+  }
+
+  // initial position
+  placeNo();
+  window.addEventListener('resize', placeNo);
+</script>
+</body>
+</html>
