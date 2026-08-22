@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 For My Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;800&family=Noto+Serif+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Noto Serif Myanmar','Myanmar Text','Pyidaungsu','Baloo 2',sans-serif;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,107,157,.15), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(184,134,11,.10), transparent 45%),
+      linear-gradient(160deg,#fff0f4 0%, #ffe4ee 60%, #f6e7cf 100%);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card{
+    max-width:520px; width:100%; text-align:center;
+    background:rgba(255,255,255,.75); backdrop-filter:blur(6px);
+    border-radius:24px; padding:48px 36px;
+    box-shadow:0 30px 70px rgba(120,40,60,.25);
+    border:1px solid rgba(255,255,255,.9);
+    animation:rise 1s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes rise{
+    0%{transform:translateY(40px); opacity:0;}
+    100%{transform:translateY(0); opacity:1;}
+  }
+  .heart{font-size:72px; margin-bottom:10px; animation:beat 1.2s ease-in-out infinite;}
+  @keyframes beat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.18);}
+    45%{transform:scale(1);}
+    65%{transform:scale(1.12);}
+  }
+  h1{
+    font-family:'Baloo 2',cursive; font-size:34px; font-weight:800; color:#e0427a;
+  }
+  h1 .my{display:block; font-family:'Noto Serif Myanmar',serif; font-size:.66em; color:#5a2a3e; font-weight:700; margin-top:6px;}
+  p{color:#5a2a3e; font-size:15.5px; line-height:2; margin:18px 0 30px;}
+  .links{display:flex; flex-direction:column; gap:14px;}
+  a.btn{
+    text-decoration:none; font-family:'Baloo 2',cursive; font-weight:800; font-size:18px;
+    padding:17px 24px; border-radius:999px; color:#fff;
+    transition:transform .15s, box-shadow .15s;
+  }
+  a.btn:hover{transform:translateY(-3px) scale(1.02);}
+  .b1{background:linear-gradient(135deg,#ff7eb3,#e0427a); box-shadow:0 10px 26px rgba(224,66,122,.4);}
+  .b2{background:linear-gradient(135deg,#d4af37,#8a6d1a); box-shadow:0 10px 26px rgba(138,109,26,.35);}
+  a.btn span{display:block; font-family:'Noto Serif Myanmar',serif; font-size:12.5px; font-weight:400; opacity:.9;}
+  .foot{font-family:'Baloo 2',cursive; font-size:13px; color:#c48; margin-top:30px; opacity:.8;}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">💘</div>
+    <h1>For My Love<span class="my">ငါ့ချစ်သူအတွက်</span></h1>
+    <p>ဒီနေရာလေးက ငါတို့နှစ်ယောက်အတွက်ပါ။<br>အထဲက တစ်ခုခုလေး ဖွင့်ကြည့်ပါနော် 💕</p>
+    <div class="links">
+      <a class="btn b1" href="make-up.html">💌 ပြန်ချစ်ပါဦး <span>Make Up · စိတ်ကောက်ပြေစေမည်</span></a>
+      <a class="btn b2" href="love-agreement.html">📜 ချစ်သူ့သဘောတူညီချက် <span>Love Agreement · စာချုပ်</span></a>
+    </div>
+    <div class="foot">made with ❤ for you · ၂၀၂၆</div>
+  </div>
+</body>
+</html>
